@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="tr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>İndirimli Ürünler | Haftanın Yıldızları</title>
+    <meta name="description" content="A101, BIM ve diğer marketlerdeki indirimli ürünleri tek sayfada görün!">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+    <div class="app">
+        <!-- Header -->
+        <header class="header">
+            <div class="container">
+                <div class="header-content">
+                    <div class="logo">
+                        <span class="logo-icon">🔥</span>
+                        <h1>İndirim<span class="highlight">Radar</span></h1>
+                    </div>
+                    <nav class="nav">
+                        <button class="nav-btn active" data-store="a101">
+                            <img src="https://www.a101.com.tr/static/assets/images/a101-logo.png" alt="A101"
+                                class="store-logo">
+                            A101
+                        </button>
+                        <button class="nav-btn" data-store="bim" disabled>
+                            BIM
+                            <span class="coming-soon">Yakında</span>
+                        </button>
+                        <button class="nav-btn" data-store="sok" disabled>
+                            ŞOK
+                            <span class="coming-soon">Yakında</span>
+                        </button>
+                    </nav>
+                </div>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <main class="main">
+            <div class="container">
+                <!-- Page Title -->
+                <div class="page-header">
+                    <div class="title-section">
+                        <h2 class="page-title">
+                            <span class="star-icon">⭐</span>
+                            Haftanın Yıldızları
+                        </h2>
+                        <p class="page-subtitle">A101 Kapıda'dan en güncel indirimli ürünler</p>
+                    </div>
+                    <div class="refresh-section">
+                        <button class="refresh-btn" id="refreshBtn">
+                            <span class="refresh-icon">🔄</span>
+                            Yenile
+                        </button>
+                        <span class="last-update" id="lastUpdate">Son güncelleme: --</span>
+                    </div>
+                </div>
+
+                <!-- Loading State -->
+                <div class="loading-state" id="loadingState">
+                    <div class="loader">
+                        <div class="loader-spinner"></div>
+                        <p>Ürünler yükleniyor...</p>
+                    </div>
+                </div>
+
+                <!-- Filter & Sort Container -->
+                <div class="toolbar">
+                    <!-- Category Filters -->
+                    <div class="category-filters" id="categoryFilters">
+                        <!-- Filters will be generated dynamically -->
+                    </div>
+
+                    <!-- Sort Dropdown -->
+                    <div class="sort-container">
+                        <select id="sortSelect" class="sort-select">
+                            <option value="standard">Varsayılan</option>
+                            <option value="discount-desc">İndirim Oranı (Yüksekten Düşüğe)</option>
+                            <option value="price-asc">Fiyat (Düşükten Yükseğe)</option>
+                            <option value="price-desc">Fiyat (Yüksekten Düşüğe)</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- Products Grid -->
+                <div class="products-grid" id="productsGrid">
+                    <!-- Products will be loaded here -->
+                </div>
+
+                <!-- Error State -->
+                <div class="error-state" id="errorState" style="display: none;">
+                    <div class="error-content">
+                        <span class="error-icon">😕</span>
+                        <h3>Ürünler yüklenemedi</h3>
+                        <p>Lütfen daha sonra tekrar deneyin.</p>
+                        <button class="retry-btn" onclick="loadProducts()">Tekrar Dene</button>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <div class="container">
+                <p>© 2024 İndirimRadar - Tüm fiyatlar ilgili marketlerden alınmaktadır.</p>
+                <p class="disclaimer">Bu site bağımsız olup, herhangi bir market ile resmi bağlantısı yoktur.</p>
+            </div>
+        </footer>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+
+</html>
