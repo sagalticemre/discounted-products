@@ -1,5 +1,4 @@
 node_modules/
-__pycache__/
-*.pyc
-.DS_Store
-.env
+*_dump.html
+all_json_responses.json
+kampanya_analysis.json

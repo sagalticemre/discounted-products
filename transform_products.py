@@ -60,7 +60,32 @@ def process_products():
         except Exception as e:
             print(f"Skipping item due to error: {e}")
 
-    print(f"Processed {len(products)} products")
+    # Process CarrefourSA products
+    print("Reading carrefoursa_products.json...")
+    try:
+        with open('carrefoursa_products.json', 'r', encoding='utf-8') as f:
+            carrefour_data = json.load(f)
+            # Carrefour data is already in correct format from scraper
+            products.extend(carrefour_data)
+            print(f"Added {len(carrefour_data)} CarrefourSA products")
+    except FileNotFoundError:
+        print("Warning: carrefoursa_products.json not found!")
+    except json.JSONDecodeError:
+        print("Error: Invalid JSON in carrefoursa_products.json")
+
+    # Process Migros products
+    print("Reading migros_products.json...")
+    try:
+        with open('migros_products.json', 'r', encoding='utf-8') as f:
+            migros_data = json.load(f)
+            products.extend(migros_data)
+            print(f"Added {len(migros_data)} Migros products")
+    except FileNotFoundError:
+        print("Warning: migros_products.json not found!")
+    except json.JSONDecodeError:
+        print("Error: Invalid JSON in migros_products.json")
+
+    print(f"Total processed {len(products)} products")
 
     # Update app.js
     print("Updating app.js...")
