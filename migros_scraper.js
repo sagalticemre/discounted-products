@@ -32,52 +32,58 @@ async function scrapePage(pageNum) {
 
         await delay(4000);
 
-        // Yavaşça kaydır - resimlerin yüklenmesini sağla
+        // Yavaşça kaydır
         for (let i = 0; i < 15; i++) {
             await page.evaluate(() => window.scrollBy(0, 200));
             await delay(400);
         }
         await delay(3000);
 
-        // Ürün verilerini çek - img.product-image kullanarak
+        // Ürün verilerini çek
         const products = await page.evaluate(() => {
             const items = [];
 
-            // Her product-image img'yi bul
-            const productImages = document.querySelectorAll('img.product-image');
+            // img.product-image bul
+            const images = document.querySelectorAll('img.product-image');
 
-            productImages.forEach(img => {
+            images.forEach(img => {
                 try {
                     // Resim URL
-                    let image = img.src || img.getAttribute('data-src') || '';
+                    let image = img.src || '';
                     if (!image || image.includes('data:image')) return;
 
                     // Ürün adı - alt attribute'dan
                     const name = img.alt?.trim();
                     if (!name) return;
 
-                    // Parent container'dan fiyatları al
-                    let container = img.parentElement;
-                    for (let i = 0; i < 8; i++) {
-                        if (container?.parentElement) container = container.parentElement;
-                    }
-                    const containerText = container?.innerText || '';
+                    // 3 seviye parent'a git (product card muhtemelen burada)
+                    let card = img.parentElement?.parentElement?.parentElement?.parentElement;
+                    if (!card) return;
 
-                    const priceMatches = containerText.match(/(\d+[,\.]\d+)\s*TL/g) || [];
+                    const cardText = card.innerText || '';
 
-                    let currentPrice = '';
+                    // Sadece bu kartın textinden ilk fiyat çiftini al
                     let originalPrice = '';
+                    let currentPrice = '';
 
-                    if (priceMatches.length >= 2) {
-                        originalPrice = priceMatches[0].replace(' TL', '').replace('TL', '').trim();
-                        currentPrice = priceMatches[1].replace(' TL', '').replace('TL', '').trim();
-                    } else if (priceMatches.length === 1) {
-                        currentPrice = priceMatches[0].replace(' TL', '').replace('TL', '').trim();
-                        originalPrice = currentPrice;
+                    // "Money ile" formatı
+                    const moneyMatch = cardText.match(/(\d+[,\.]\d+)\s*TL\s*Money ile\s*(\d+[,\.]\d+)\s*TL/);
+                    if (moneyMatch) {
+                        originalPrice = moneyMatch[1];
+                        currentPrice = moneyMatch[2];
+                    } else {
+                        // Tek fiyat
+                        const singleMatch = cardText.match(/(\d+[,\.]\d+)\s*TL/);
+                        if (singleMatch) {
+                            currentPrice = singleMatch[1];
+                            originalPrice = currentPrice;
+                        }
                     }
 
                     if (!currentPrice) return;
+                    if (!originalPrice) originalPrice = currentPrice;
 
+                    // İndirim hesapla
                     let discountPercent = 0;
                     const p1 = parseFloat(originalPrice.replace('.', '').replace(',', '.'));
                     const p2 = parseFloat(currentPrice.replace('.', '').replace(',', '.'));
@@ -101,8 +107,6 @@ async function scrapePage(pageNum) {
         });
 
         console.log(`   ✅ ${products.length} ürün.`);
-        const withImages = products.filter(p => p.image.startsWith('http')).length;
-        console.log(`   🖼️  ${withImages} resimli.`);
 
         await browser.close();
         return products;
